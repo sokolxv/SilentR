@@ -1,181 +1,171 @@
-# SilentR
-SilentR C2 Framework
 
-Language / Язык
 
-  - English Version
-  - Русская версия
+# 📡 SilentR
 
-English Version
+<p align="center">
+  <img src="https://img.shields.io/badge/Language-TypeScript%20%2F%20JavaScript-blue?style=for-the-badge&logo=typescript" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Platform-Node.js-green?style=for-the-badge&logo=nodedotjs" alt="Node.js">
+  <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="License">
+  <img src="https://img.shields.io/badge/Context-Security%20Portfolio-red?style=for-the-badge" alt="Security Portfolio">
+</p>
 
-SilentR is an experimental Command and Control (C2) framework prototype written
-in TypeScript and Node.js. It demonstrates the fundamental concepts of
-asynchronous host management, cross-platform process execution, and stealth
-transport design.
+<p align="center">
+  <b>SilentR</b> — это кроссплатформенный прототип модульной системы Command & Control (C2), написанный на TypeScript и нативной кодовой базе Node.js. 
+  Проект разработан независимым исследователем <b>0xRyoto</b> в качестве архитектурной демонстрации для портфолио.
+</p>
 
-⚙️ Architectural Core
+<p align="center">
+  <a href="#-about-the-project--о-проекте">About / О проекте</a> •
+  <a href="#-architecture--архитектура">Architecture / Архитектура</a> •
+  <a href="#-features--функционал">Features / Возможности</a> •
+  <a href="#-installation--установка">Installation / Установка</a> •
+  <a href="#-usage-guide--руководство">Usage / Использование</a> •
+  <a href="#-roadmap--планы">Roadmap / Планы</a>
+</p>
 
-The project is built on strict software engineering principles:
+---
 
-1.  Zero-Dependency Agent: The agent (src/agent.ts) runs on native Node.js
-    standard libraries (http, child_process, fs, os, path). It requires no local
-    compilation or external packages, minimizing its footprint.
-2.  Asynchronous Polling (Beaconing): The agent communicates using a pull-based
-    HTTP mechanism (default interval: 3 seconds) instead of keeping an active
-    persistent TCP stream open, mimicking real-world stealth agent behavior.
-3.  Robust Data Serialization: All complex data exchanges (files, screenshots)
-    are encapsulated in Base64-encoded strings inside JSON payloads, keeping the
-    transport layer reliable and simple.
+## 📖 About the Project / О проекте
 
-🛠️ Key Features
+### English
+SilentR is an experimental Command and Control (C2) simulation designed to illustrate the mechanics of asynchronous agent beaconing, OS execution pipelines, and lightweight remote administration protocols. 
 
-  - Interactive CLI Shell: Multi-session command-line interface with immediate
-    session pivoting (interact <agentId>).
-  - Cross-Platform Execution: Automatically adjusts command-line parameters
-    based on the target OS (Windows, macOS, Linux).
-  - Native Screengrabber: Captures screenshots using native platform drawing
-    APIs (PowerShell on Windows, screencapture on macOS, standard X11 utilities
-    on Linux).
-  - Asynchronous Keylogger: Pure PowerShell-based keystroke auditor for Windows
-    platforms that works by dynamically accessing User32 APIs without requiring
-    local drivers or complex external setups.
-  - Execution Persistence: Automated persistence mechanisms using OS-specific
-    methods (HKCU Run Keys for Windows, LaunchAgents for macOS, Crontab for
-    Linux).
+Unlike heavy commercial frameworks, **SilentR** prioritizes:
+* **Minimalist Agent Footprint:** The implant runs using exclusively native Node.js libraries, removing any runtime execution overhead or local dependency compiling.
+* **Loose Coupling:** Clean network boundary mapping via JSON-over-HTTP polling loops.
+* **Educational Safety:** Intended purely as an internal lab prototype for learning and systems engineering demonstration.
 
-🚀 Quick Start
+---
 
-1. Setup Environment
+### Русский
+SilentR — это экспериментальный симулятор системы удаленного администрирования (C2), созданный для демонстрации механизмов асинхронного опроса серверов (beaconing), выполнения системных процессов и проектирования легковесных протоколов передачи данных.
 
-Clone the repository and install the runtime tools:
+Ключевые приоритеты разработки:
+* **Минималистичный след агента (Implant):** Клиентская часть написана без внешних npm-зависимостей, что исключает сбои компиляции и упрощает её перенос на целевые машины.
+* **Слабая связанность модулей:** Взаимодействие построено на базе строго типизированного JSON поверх классического HTTP-опроса [1].
+* **Безопасность и легитимность:** Разработка ведется исключительно как лабораторный стенд для демонстрации навыков системного проектирования.
 
-# Install development runner
+---
+
+## 📐 Architecture / Архитектура
+
+```
+  [Operator GUI / CLI Console] <--- (Readline API) ---> [ C2 Core Server ]
+                                                               |
+                                                   (HTTP REST API: 3000)
+                                                               |
+  [Target Windows OS] <===(Base64 JSON / Poll)===============> |
+  [Target macOS/Linux] <===(Base64 JSON / Poll)=============> |
+```
+1.  Console Operator CLI: Интерактивный CLI-интерфейс на базе Node.js Readline
+    API с поддержкой переключения контекста сессий.
+2.  C2 Core Server: HTTP-сервер, координирующий состояние агентов, очереди
+    команд и обработку полученных результатов [1].
+3.  Target Implant (Agent): Автономный демон, исполняющий бесконечный цикл
+    опроса (pull-model execution) и передающий закодированные в Base64
+    данные.
+
+✨ Features / Функционал
+
+| Feature / Функция     | Description (EN)                                                                    | Описание (RU)                                                                      |
+| :-------------------- | :---------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------- |
+| **Active Beaconing**  | Dynamic check-in intervals with failover connection recovery loops.                 | Асинхронные интервалы опроса сервера с обработкой обрывов связи.                   |
+| **Cross-Platform**    | Tailored system execution paths on Windows, macOS, and Linux.                       | Корректная обработка команд с адаптацией под Windows, macOS и Linux.               |
+| **File Transfer**     | Bidirectional files transmission (upload / download) using Base64 \[1\].            | Двусторонняя передача файлов (скачивание/загрузка) через Base64 \[1\].             |
+| **Native Screengrab** | Takes screenshots using system-native libraries (PowerShell, screencapture, scrot). | Захват экрана штатными средствами ОС (без установки тяжелых GUI-библиотек).        |
+| **Keylogger**         | Live asynchronous Win32 API-level hook inside PowerShell (Windows targets).         | Фоновый перехват нажатий клавиш через вызовы Win32 API в PowerShell (для Windows). |
+| **Persistence**       | Automated configuration of Registry RunKeys, LaunchAgents, and Crontabs.            | Автоматическое закрепление в системе через реестр, LaunchAgents или Cron.          |
+
+📂 Project Tree / Структура проекта
+
+silentr/
+├── .gitignore          # Excludes build outputs, logs, and received assets
+├── package.json        # Main manifest with operational scripts
+├── tsconfig.json       # Strict TypeScript compiler options
+├── downloads/          # Downloaded screenshots and stolen test logs (git ignored)
+├── uploads/            # Files staged to be pushed to targets (git ignored)
+└── src/
+    ├── types.ts        # Typed telemetry and data interface declarations
+    ├── server.ts       # Control Server, UI Loop, and session controller
+    └── agent.ts        # Self-contained zero-dependency target agent
+
+🚀 Installation / Установка
+
+Prerequisites / Требования
+
+  - Node.js v18.0.0 or higher
+  - npm v9.0.0 or higher
+
+# Clone the repository / Клонирование репозитория
+git clone https://github.com/yourusername/silentr.git
+cd silentr
+
+# Install developer packages / Установка зависимостей разработки
+```
 npm install
+```
+🎮 Usage Guide / Руководство
 
-2. Start the Control Server
-
-Run the interactive C2 console:
-
+1. Launch Control Server / Запуск сервера управления
+```
 npm run server
-
-3. Run the Agent
-
-Run the agent in another terminal or target system:
-
+```
+2. Execute Target Agent / Запуск управляемого агента
+```
 npm run agent
+```
+3. Command Console Cheatsheet / Командный интерфейс
 
-🎮 Operation Console Guide
+Global Scope / Глобальный контекст
 
-Once the agent connects, you will see a check-in alert. Use the CLI commands
-below to interact:
+SilentR > help                  # Show global assistance
+SilentR > agents                # Display active checking-in devices
+SilentR > interact <id>         # Direct console focus to selected agent
+SilentR > clear                 # Clear screen history
+SilentR > exit                  # Halt control server daemon
 
-# Global Commands
-SilentR > help                     # Display global help menu
-SilentR > agents                   # List all active check-ins
-SilentR > interact <agentId>       # Pivot inside an agent session
+Interactive Session Scope / Сессионный контекст
+```
+SilentR (agent:xxxx) > whoami                    # Retrieve execution user identity
+SilentR (agent:xxxx) > hostname                  # Fetch target device hostname
+SilentR (agent:xxxx) > shell <command>           # Execute arbitrary OS shell strings
+SilentR (agent:xxxx) > upload <local> <remote>   # Send local file to host
+SilentR (agent:xxxx) > download <remote>         # Pull remote file to C2 system [1]
+SilentR (agent:xxxx) > screenshot                # Execute silent screen capture
+SilentR (agent:xxxx) > keylogger start           # Initialize system audit hook
+SilentR (agent:xxxx) > keylogger dump            # Retrieve logged stroke buffers
+SilentR (agent:xxxx) > keylogger stop            # Kill background keylogger thread
+SilentR (agent:xxxx) > persistence               # Write execution keys to host auto-start
+SilentR (agent:xxxx) > back                      # Detach and return to main menu
+```
+🗺️ Roadmap / Планы
 
-# Active Session Commands (After selecting an agent)
-SilentR (agent:xxxx) > whoami      # Get running user context
-SilentR (agent:xxxx) > hostname    # Get device network name
-SilentR (agent:xxxx) > shell <cmd> # Run custom shell commands
-SilentR (agent:xxxx) > screenshot  # Take a live screenshot
-SilentR (agent:xxxx) > keylogger start # Start recording key presses (Windows)
-SilentR (agent:xxxx) > keylogger dump  # Extract captured keystrokes
-SilentR (agent:xxxx) > keylogger stop  # Decommission the keylogger
-SilentR (agent:xxxx) > persistence # Inject agent into system startup
-SilentR (agent:xxxx) > exit        # Self-terminate the remote agent process
+- [ ] Data Encryption: Integrate AES-256-CBC envelope payload encryption over
+  HTTP.
+- [ ] HTTPS Support: Implement native TLS certificate binding.
+- [ ] Jitter Variable: Add randomized polling noise to disrupt simple network
+  signature analysis.
+- [ ] Single Binary Compilation: Compile the TS agent into standalone .exe/.bin
+  using standard packing runtimes.
 
-Русская версия
+⚖️ Disclaimer & Responsibility / Дисклеймер
 
-SilentR — это экспериментальный прототип системы удаленного администрирования
-(C2), написанный на TypeScript и Node.js. Проект наглядно демонстрирует
-фундаментальные концепции асинхронного управления хостами,
-кроссплатформенного выполнения процессов и проектирования скрытых
-каналов связи.
+EN:
+This project is created strictly for academic research, security awareness
+training, and legitimate portfolio presentation. The author (0xRyoto) assumes no
+liability for misuse, unauthorized deployment, or damages caused by modifying
+this code for malicious actions. Always obtain written authorization before
+testing in any environment.
 
-⚙️ Архитектурное ядро
+RU:
+Данный проект создан исключительно в академических целях, для демонстрации
+практических навыков разработки и наполнения портфолио в сфере ИБ. Автор
+(0xRyoto) не несет ответственности за несанкционированное использование,
+модификацию или вред, причиненный в результате развертывания данного ПО
+на сторонних узлах без ведома их владельцев.
 
-Проект разработан в соответствии со строгими стандартами системного
-программирования:
+📄 License / Лицензия
 
-1.  Агент без внешних зависимостей (Zero-Dependency): Агент (src/agent.ts)
-    работает исключительно на встроенных библиотеках Node.js (http,
-    child_process, fs, os, path). Ему не нужны внешние библиотеки, что
-    гарантирует мгновенный запуск.
-2.  Асинхронный опрос (Beaconing): Агент общается с сервером по схеме
-    периодических запросов (по умолчанию — каждые 3 секунды),
-    маскируясь под обычный веб-трафик и избегая постоянных открытых
-    TCP-соединений.
-3.  Надежная сериализация данных: Бинарные файлы и скриншоты кодируются в Base64
-    и передаются внутри стандартных JSON-пакетов, что упрощает сетевое
-    взаимодействие.
+Distributed under the MIT License. See LICENSE for more information.
+Проект распространяется по лицензии MIT. Подробности в файле LICENSE.
 
-🛠️ Основные возможности
-
-  - Интерактивный CLI-интерфейс: Консоль управления сервером с удобным
-    переключением между сессиями (interact <agentId>).
-  - Кроссплатформенное выполнение: Автоматическая адаптация под выполняемую
-    среду (Windows, macOS, Linux).
-  - Захват экрана (Screenshot): Снятие скриншотов без сторонних библиотек
-    (использует API System.Drawing через PowerShell на Windows, утилиту
-    screencapture на macOS и системные утилиты на Linux).
-  - Асинхронный кейлоггер: Захват нажатий клавиш для ОС Windows с использованием
-    вызовов Win32 API напрямую из фонового процесса PowerShell (без установки
-    сторонних драйверов).
-  - Закрепление в системе (Persistence): Автоматическое прописывание в
-    автозапуск индивидуально под каждую ОС (Реестр для Windows,
-    LaunchAgents для macOS, задачи Cron для Linux).
-
-🚀 Быстрый запуск
-
-1. Подготовка окружения
-
-Клонируйте проект и установите инструменты для запуска:
-
-# Установка необходимых утилит для выполнения TS-кода
-npm install
-
-2. Запуск управляющего сервера
-
-Запустите интерактивную C2-консоль:
-
-npm run server
-
-3. Запуск агента (импланта)
-
-Запустите агент на целевой машине или в соседнем окне терминала для теста:
-
-npm run agent
-
-🎮 Инструкция по работе с консолью
-
-После успешного подключения агента в консоли сервера появится уведомление.
-Используйте следующие команды для взаимодействия:
-
-# Глобальные команды сервера
-SilentR > help                     # Вывести справку по командам сервера
-SilentR > agents                   # Список всех активных агентов в сети
-SilentR > interact <agentId>       # Начать сессию управления конкретным агентом
-
-# Команды внутри сессии управления агентом
-SilentR (agent:xxxx) > whoami      # Узнать имя пользователя на удаленном ПК
-SilentR (agent:xxxx) > hostname    # Узнать имя компьютера в сети
-SilentR (agent:xxxx) > shell <cmd> # Выполнить произвольную команду в ОС
-SilentR (agent:xxxx) > screenshot  # Сделать и скачать скриншот экрана
-SilentR (agent:xxxx) > keylogger start # Начать запись нажатий клавиш (Windows)
-SilentR (agent:xxxx) > keylogger dump  # Выгрузить накопленные логи кейлоггера
-SilentR (agent:xxxx) > keylogger stop  # Отключить фоновый процесс кейлоггера
-SilentR (agent:xxxx) > persistence # Установить автозагрузку агента в системе
-SilentR (agent:xxxx) > exit        # Завершить процесс агента на удаленном ПК
-
-⚖️ Disclaimer / Дисклеймер
-
-EN: This tool is created for educational and authorized research purposes only.
-Developing, running, or analyzing potential malware or administration utilities
-without strict written authorization on non-owned environments is highly
-prohibited.
-
-RU: Этот инструмент создан исключительно в образовательных целях и для
-легитимных демонстраций в рамках аудита безопасности. Использование
-данного программного обеспечения на компьютерах, не принадлежащих вам, без
-предварительного письменного согласия владельца строго запрещено.
