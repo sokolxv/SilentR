@@ -97,7 +97,7 @@ Prerequisites / Требования
   - npm v9.0.0 or higher
 
 # Clone the repository / Клонирование репозитория
-git clone https://github.com/yourusername/silentr.git
+git clone https://github.com/sokolxv/silentr.git
 cd silentr
 
 # Install developer packages / Установка зависимостей разработки
